@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Light only. The product spec forbids a dark theme, so ignore prefers-color-scheme. */
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-desktop);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-desktop);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  font-optical-sizing: auto;
+}
+
+/* One visible, consistent keyboard focus ring */
+:where(*) {
+  outline-color: var(--color-brand); /* constant, so `transition-colors` can't fade the ring in from currentColor */
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Headings that receive programmatic focus on step changes are not interactive: no ring. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: var(--color-brand-soft);
+}
+
+/* Tabular numerals for counters (streaks, dates) */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Compact, fixed-grid labels (tab bar, week strip) follow the reader's text size up to a ceiling.
+ * Beyond it they would overlap their neighbours, which is worse than slightly smaller text; the
+ * rest of the app keeps scaling and reflowing without limit.
+ */
+.max-text-nav { font-size: min(var(--text-micro), 14px); line-height: 1.15; }
+.max-text-pill { font-size: min(var(--text-caption), 15px); line-height: 1.15; }
+.max-text-pill-day { font-size: min(var(--text-h3), 21px); line-height: 1.15; }

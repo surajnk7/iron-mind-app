@@ -1,0 +1,104 @@
+/*
+ * Iron Mind design tokens: single source of truth.
+ *
+ * Colours are MEASURED from docs/reference/ui_reference.pdf (medians over masked
+ * regions, see docs/DESIGN_TOKENS.md). Where a measured value failed WCAG AA for
+ * its role it was darkened and the deviation is noted inline ("AA-adjusted").
+ * Sizes follow iOS minimums (44px targets, >=11px labels) because the mockups are
+ * AI-generated at inconsistent scales; their *proportions* were kept.
+ *
+ * `static` makes Tailwind emit every variable, so they are usable from inline
+ * styles / SVG (e.g. var(--color-heat-3)) and not only through utilities.
+ */
+@theme static {
+  /* ---------------------------------------------------------------- colour */
+  /* brand: measured median of CTA/check/active-pill blue across 13 pages */
+  --color-brand: #1b62ee;        /* 5.2:1 with white */
+  --color-brand-strong: #154fc4; /* pressed */
+  --color-brand-soft: #e8f0ff;   /* derived (Phase 0 approved); reference circles measured #DCECFF-#D3E1FC */
+  --color-brand-wash: #f1f6ff;   /* banner / quote card wash */
+
+  /* text */
+  --color-navy: #0f2557;   /* measured #112756 (headings #0C2249) */
+  --color-muted: #5b6b92;  /* AA-adjusted: measured #697BA1 gave 4.2:1; this is 5.3:1 on white */
+  --color-faint: #98a5bd;  /* decorative / disabled only. Never for required text */
+
+  /* surfaces */
+  --color-canvas: #f7fbfe;   /* measured page background #F7FBFE-#F9FDFF */
+  --color-surface: #ffffff;  /* incomplete habit card measured #FAFEFF */
+  --color-tint: #eef5fe;     /* completed habit card / stat cards, measured #EEF7FE */
+  --color-line: #e3ebf6;     /* hairlines */
+  --color-line-strong: #c9d6ec; /* unchecked toggle ring */
+  --color-desktop: #edf2fa;  /* area outside the phone column on wide screens */
+
+  /* contribution / calendar intensity: measured k-means clusters on Calendar page */
+  --color-heat-0: #ffffff;   /* needs a 1px --color-line border */
+  --color-heat-1: #c7dcfb;   /* navy text */
+  --color-heat-2: #a7c4f6;   /* navy text */
+  --color-heat-3: #7ba8f4;   /* navy text (6.1:1) */
+  --color-heat-4: #245ddd;   /* white text (5.7:1) */
+
+  /* achievement accents. Orange is reserved for streak + achievements */
+  --color-streak: #f88018;   /* measured flame orange */
+  --color-gold: #e9a21f;
+  --color-gold-soft: #ffe08a;
+
+  /* tints used ONLY for stat icons (Restores used, Best streak, Perfect days) */
+  --color-tint-green: #cff4e1;
+  --color-tint-green-ink: #1c8a58;
+  --color-tint-amber: #feeeca;
+  --color-tint-amber-ink: #b86e00;
+  --color-tint-violet: #e6e1ff;
+  --color-tint-violet-ink: #5b43d6;
+
+  --color-danger: #c8323f;   /* destructive actions (reset data); not in reference */
+  --color-danger-soft: #fdecee;
+
+  /* ---------------------------------------------------------------- radius */
+  --radius-xs: 8px;
+  --radius-sm: 12px;   /* chips inside cards, small tiles */
+  --radius-md: 16px;   /* date pills, stat tiles */
+  --radius-lg: 20px;   /* cards */
+  --radius-xl: 28px;   /* floating nav, sheets */
+
+  /* ---------------------------------------------------------------- shadow */
+  --shadow-card: 0 1px 2px rgb(15 37 87 / 0.04), 0 6px 20px rgb(15 37 87 / 0.05);
+  --shadow-float: 0 10px 30px rgb(15 37 87 / 0.1), 0 2px 6px rgb(15 37 87 / 0.05);
+  --shadow-cta: 0 8px 20px rgb(27 98 238 / 0.28);
+
+  /* ------------------------------------------------------------------ type */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --text-numeral: 4rem;            /* gauge streak number, 64 */
+  --text-numeral--line-height: 1;
+  --text-numeral--letter-spacing: -0.03em;
+  --text-display: 3.5rem;          /* "DAY 100" */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 1.75rem;              /* greeting name, screen titles, 28 */
+  --text-h1--line-height: 2.125rem;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: 1.25rem;              /* section titles, 20 */
+  --text-h2--line-height: 1.625rem;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1rem;                 /* card titles, 16 */
+  --text-h3--line-height: 1.375rem;
+  --text-body: 0.9375rem;          /* 15 */
+  --text-body--line-height: 1.4rem;
+  --text-caption: 0.8125rem;       /* 13: taglines, meta */
+  --text-caption--line-height: 1.125rem;
+  --text-micro: 0.75rem;           /* 12: tab labels, calendar labels (Lighthouse legibility floor) */
+  --text-micro--line-height: 1rem;
+
+  /* ---------------------------------------------------------------- layout */
+  --container-app: 430px;          /* phone column; larger screens centre it */
+  --spacing-page: 20px;            /* horizontal page padding (measured ~5.7% of width) */
+  --spacing-tap: 44px;             /* minimum touch target */
+  --spacing-nav: 76px;             /* floating nav height incl. padding */
+
+  /* ---------------------------------------------------------------- motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+}
